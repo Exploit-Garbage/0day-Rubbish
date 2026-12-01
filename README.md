@@ -3,7 +3,7 @@
 > **0day vulnerabilities have become rubbish in the AI era.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Latest batch](https://img.shields.io/badge/Latest_batch-12_advisories-red)](https://0day-rubbish.com/blog)
+[![Latest batch](https://img.shields.io/badge/Latest_batch-7_advisories-red)](https://0day-rubbish.com/blog)
 [![Max CVSS](https://img.shields.io/badge/Max_CVSS-9.8-critical)](https://0day-rubbish.com/blog)
 [![PoC](https://img.shields.io/badge/Every_advisory-working_PoC-blue)](https://0day-rubbish.com/blog)
 [![Website](https://img.shields.io/badge/Website-0day--rubbish.com-brightgreen)](https://0day-rubbish.com)
@@ -72,24 +72,19 @@ Our automated vulnerability discovery leverages cutting-edge large language mode
 
 An AI-driven research process (multi-LLM ensemble: Claude, OpenAI, DeepSeek, GLM, Kimi) discovers 0-days in real-world enterprise software. Every advisory below ships a **full root-cause analysis** plus a **working, reproducible exploit script** — no detection-only writeups, no withheld details.
 
-### Latest Batch — Batch 18 (12 advisories)
+### Latest Batch — Batch 19 (7 advisories)
 
-*Twelve findings, one theme again: a value an administrator is entitled to type, handed to a shell, a path or a deserializer that was never told the value was untrusted. Two are reachable with no session at all - a factory credential pair that opens the API, and a helpdesk field anonymous visitors can write - while the other ten need an admin session. Three come from NETGEAR's router and switch management planes; the rest spread across a helpdesk, a data pipeline, a console server, an NVR, two VoIP devices, a serial device server, a cellular router and Moxa's device-management console. Every advisory states its own verification boundary and ships a working PoC.*
+*Seven findings across three vendors. Two are reachable with no session at all, and both sit in the same industrial protocol gateway: a log-clear diff action and an arping diagnostic that hand request values to a shell before any authentication gate. The other five need an admin session - an Accessible IP list on the same gateway, two NETGEAR router management planes, and two fields an Advantech serial device server writes into a root daemon's configuration. Every advisory states its own verification boundary and ships a working PoC.*
 
 | # | Product | Affected Version | CVSS | Class | Advisory & PoC |
 |---|---------|------------------|------|-------|-----------------|
-| 1 | Cribl Edge | 4.19.2-89cac507 | **9.8** | Factory-default administrator credentials open the API; the Exec Source command field then runs with the service's authority | [unauth default creds exec source rce](https://0day-rubbish.com/blog/unauth-default-creds-exec-source-rce) |
-| 2 | Kayako Classic | 4.98.9 | **7.5** | An anonymous ticket's custom field is stored raw and later reaches a bare `mb_unserialize` on the staff SELECTLINKED path; a destructor chain ends in `system()` | [selectlinked unserialize rce](https://0day-rubbish.com/blog/selectlinked-unserialize-rce) |
-| 3 | NETGEAR RAX200 | V1.0.11.148 | **7.2** | bftpd's RNTO rename escapes the FTP chroot and overwrites the OpenVPN configuration the router loads | [bftpd rnto escape openvpn conf hijack rce](https://0day-rubbish.com/blog/bftpd-rnto-escape-openvpn-conf-hijack-rce) |
-| 4 | NETGEAR ProSafe | 12.0.19.23 | **7.2** | The REST agent's firmware-URL download value is interpolated into a shell command | [restagent fwurl command injection root rce](https://0day-rubbish.com/blog/restagent-fwurl-command-injection-root-rce) |
-| 5 | NETGEAR R9000 | as shipped | **7.2** | A MAC address submitted to `plex_net_dev` reaches the root CGI's command line | [plex net dev mac command injection](https://0day-rubbish.com/blog/plex-net-dev-mac-command-injection) |
-| 6 | Lantronix LSS2200-8P | v2.1.0.0R2 | **7.2** | The Percepxion registration response is parsed into a command executed by the root provisioning client | [percepxion remote access host rce](https://0day-rubbish.com/blog/percepxion-remote-access-host-rce) |
-| 7 | D-Link DNR-326 | v2.70b04 | **7.2** | `dsk_mgr.cgi`'s `f_sethdsize` value lands in the diskmgr shell pipeline | [dsk mgr command injection root rce](https://0day-rubbish.com/blog/dsk-mgr-command-injection-root-rce) |
-| 8 | Grandstream HT801 | v1.0.65.1 | **7.2** | The time-zone setting is echoed into a shell command by `gs_cpe` without quoting | [timezone command injection root rce](https://0day-rubbish.com/blog/timezone-command-injection-root-rce) |
-| 9 | Grandstream GDS371x | 1.0.13.10 | **7.2** | An `ldc.cgi` query parameter reaches the `test_ldc` `system()` line | [ldc cgi command injection root rce](https://0day-rubbish.com/blog/ldc-cgi-command-injection-root-rce) |
-| 10 | Advantech EKI-1224-CE | D1.06_r5772 | **7.2** | A ConfigImport bypass lets a value reach the `edgserver` `system()` call in the NTP-update thread | [edgserver configimport command injection root rce](https://0day-rubbish.com/blog/edgserver-configimport-command-injection-root-rce) |
-| 11 | Moxa OnCell Central Manager | v2.4.1 | **7.2** | The `uploadFw` filename is concatenated into the destination path; traversal lands a JSP in the Tomcat webroot, which the service then serves | [uploadfw path traversal rce](https://0day-rubbish.com/blog/uploadfw-path-traversal-rce) |
-| 12 | DigitalYacht 4GConnect | RutOS 7.2.x | **7.2** | The profile name is concatenated unquoted into `os.execute` in `profiles.lua` | [profiles lua command injection root rce](https://0day-rubbish.com/blog/profiles-lua-command-injection-root-rce) |
+| 1 | Moxa MGate 5121 | MGate-5121-series-firmware-v2.0 | **9.8** | The local-log clear page's diff action builds a shell command from a request value without quoting, and the action is reachable without a session | [diff command injection root rce](https://0day-rubbish.com/blog/diff-command-injection-root-rce) |
+| 2 | Moxa MGate 5121 | MGate-5121-series-firmware-v2.0 | **9.8** | The arping diagnostic is reachable without a session and passes its target straight into a shell command line | [arping command injection root rce](https://0day-rubbish.com/blog/arping-command-injection-root-rce) |
+| 3 | Moxa MGate 5121 | MGate-5121-series-firmware-v2.0 | **7.2** | Entries in the Accessible IP list are written into an iptables command executed through `system()` | [accessible ip command injection root rce](https://0day-rubbish.com/blog/accessible-ip-command-injection-root-rce) |
+| 4 | NETGEAR R7000 | V1.0.12.216_10.2.122 | **7.2** | The ReadyShare SMB user setup passes the username through a single-quote breakout into a shell command | [readyshare smbpass user command injection root rce](https://0day-rubbish.com/blog/readyshare-smbpass-user-command-injection-root-rce) |
+| 5 | NETGEAR RAX50 | V1.0.18.146 | **7.2** | bftpd writes the supplied passwd line into the OpenVPN configuration, which the router then loads as root | [bftpd passwd line injection openvpn conf hijack rce](https://0day-rubbish.com/blog/bftpd-passwd-line-injection-openvpn-conf-hijack-rce) |
+| 6 | Advantech EKI-1221-CE | D1.06 r5772 (v2.1.2) | **7.2** | The NTP server field is written to `edg.conf` and consumed by the root `edgserver` NTP thread, which runs it as a shell command | [ntp command injection root rce](https://0day-rubbish.com/blog/ntp-command-injection-root-rce) |
+| 7 | Advantech EKI-1221-CE | D1.06 r5772 (v2.1.2) | **7.2** | The syslog remote-server IP field reaches a root shell command in `edgserver` | [syslog command injection root rce](https://0day-rubbish.com/blog/syslog-command-injection-root-rce) |
 
 *Every previous batch and its advisories are listed under [Releases](https://github.com/Exploit-Garbage/0day-Rubbish/releases).*
 
@@ -99,7 +94,7 @@ An AI-driven research process (multi-LLM ensemble: Claude, OpenAI, DeepSeek, GLM
 
 This is a **continuous disclosure series**. Thanks to continuous optimization, the AI-driven discovery pipeline now produces new 0-day findings at a stable daily rate, and we disclose verified batches on a **weekly cadence**.
 
-- **Latest batch**: Batch 18 — 12 advisories; cumulative 167 across 18 batches
+- **Latest batch**: Batch 19 — 7 advisories; cumulative 174 across 19 batches
 - **Next drop**: every Monday or Tuesday
 - **Future scope**: expanding beyond enterprise IT into **ICS / SCADA, energy, and aerospace** systems
 
