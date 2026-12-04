@@ -1,5 +1,7 @@
 # Moxa MGate 5121 series industrial protocol gateway MGate-5121-series-firmware-v2.0 - Unauthenticated arping Diagnostic Command Injection
 
+> **Update - vendor response:** The vendor has investigated these findings and determined that the product is not affected. Moxa's testing on physical MGate 5121 devices running firmware v2.0, together with a review of the source, found the functions involved reachable only with valid authentication and appropriate privileges, and could not reproduce command injection through the inputs described in this advisory. The vendor's statement is reproduced here for the record; the original research below is unchanged.
+
 ## 1. Overview
 
 The Moxa MGate 5121 series is an industrial protocol gateway line, and firmware

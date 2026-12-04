@@ -4,6 +4,8 @@ Advisory: https://0day-rubbish.com/blog/arping-command-injection-root-rce
 Repository: https://github.com/Exploit-Garbage/0day-Rubbish
 Contact: disclosure@0day-rubbish.com
 
+> **Update - vendor response:** The vendor has investigated these findings and determined that the product is not affected. Moxa's testing on physical MGate 5121 devices running firmware v2.0, together with a review of the source, found the functions involved reachable only with valid authentication and appropriate privileges, and could not reproduce command injection through the inputs described in this advisory. The vendor's statement is reproduced here for the record; the original research below is unchanged.
+
 ## Summary
 
 Moxa's MGate 5121 series is an industrial protocol gateway line. Firmware MGate-5121-series-firmware-v2.0
