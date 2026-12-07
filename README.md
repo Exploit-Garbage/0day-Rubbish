@@ -3,7 +3,7 @@
 > **0day vulnerabilities have become rubbish in the AI era.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Latest batch](https://img.shields.io/badge/Latest_batch-7_advisories-red)](https://0day-rubbish.com/blog)
+[![Latest batch](https://img.shields.io/badge/Latest_batch-6_advisories-red)](https://0day-rubbish.com/blog)
 [![Max CVSS](https://img.shields.io/badge/Max_CVSS-9.8-critical)](https://0day-rubbish.com/blog)
 [![PoC](https://img.shields.io/badge/Every_advisory-working_PoC-blue)](https://0day-rubbish.com/blog)
 [![Website](https://img.shields.io/badge/Website-0day--rubbish.com-brightgreen)](https://0day-rubbish.com)
@@ -72,19 +72,18 @@ Our automated vulnerability discovery leverages cutting-edge large language mode
 
 An AI-driven research process (multi-LLM ensemble: Claude, OpenAI, DeepSeek, GLM, Kimi) discovers 0-days in real-world enterprise software. Every advisory below ships a **full root-cause analysis** plus a **working, reproducible exploit script** — no detection-only writeups, no withheld details.
 
-### Latest Batch — Batch 19 (7 advisories)
+### Latest Batch — Batch 20 (6 advisories)
 
-*Seven findings across three vendors. Two are reachable with no session at all, and both sit in the same industrial protocol gateway: a log-clear diff action and an arping diagnostic that hand request values to a shell before any authentication gate. The other five need an admin session - an Accessible IP list on the same gateway, two NETGEAR router management planes, and two fields an Advantech serial device server writes into a root daemon's configuration. Every advisory states its own verification boundary and ships a working PoC.*
+*Six findings across six vendors. One is reachable with no session: a consumer router whose login form falls to SQL injection before the diagnostics page turns the request into a root shell. The other five sit behind an admin session - an access-control appliance that expands a backup-storage username into a root `bash -c` helper, a console server, two routers and a PHP application. Every advisory states its own verification boundary and ships a working PoC.*
 
 | # | Product | Affected Version | CVSS | Class | Advisory & PoC |
 |---|---------|------------------|------|-------|-----------------|
-| 1 | Moxa MGate 5121 | MGate-5121-series-firmware-v2.0 | **9.8** | The local-log clear page's diff action builds a shell command from a request value without quoting, and the action is reachable without a session | [diff command injection root rce](https://0day-rubbish.com/blog/diff-command-injection-root-rce) |
-| 2 | Moxa MGate 5121 | MGate-5121-series-firmware-v2.0 | **9.8** | The arping diagnostic is reachable without a session and passes its target straight into a shell command line | [arping command injection root rce](https://0day-rubbish.com/blog/arping-command-injection-root-rce) |
-| 3 | Moxa MGate 5121 | MGate-5121-series-firmware-v2.0 | **7.2** | Entries in the Accessible IP list are written into an iptables command executed through `system()` | [accessible ip command injection root rce](https://0day-rubbish.com/blog/accessible-ip-command-injection-root-rce) |
-| 4 | NETGEAR R7000 | V1.0.12.216_10.2.122 | **7.2** | The ReadyShare SMB user setup passes the username through a single-quote breakout into a shell command | [readyshare smbpass user command injection root rce](https://0day-rubbish.com/blog/readyshare-smbpass-user-command-injection-root-rce) |
-| 5 | NETGEAR RAX50 | V1.0.18.146 | **7.2** | bftpd writes the supplied passwd line into the OpenVPN configuration, which the router then loads as root | [bftpd passwd line injection openvpn conf hijack rce](https://0day-rubbish.com/blog/bftpd-passwd-line-injection-openvpn-conf-hijack-rce) |
-| 6 | Advantech EKI-1221-CE | D1.06 r5772 (v2.1.2) | **7.2** | The NTP server field is written to `edg.conf` and consumed by the root `edgserver` NTP thread, which runs it as a shell command | [ntp command injection root rce](https://0day-rubbish.com/blog/ntp-command-injection-root-rce) |
-| 7 | Advantech EKI-1221-CE | D1.06 r5772 (v2.1.2) | **7.2** | The syslog remote-server IP field reaches a root shell command in `edgserver` | [syslog command injection root rce](https://0day-rubbish.com/blog/syslog-command-injection-root-rce) |
+| 1 | D-Link DAP-1350 | A1, FW 1.14WWB01 | **9.8** | The login form is bypassed with SQL injection, and the diagnostics `ping_test` value then reaches a root shell | [sqli login bypass ping command injection root rce](https://0day-rubbish.com/blog/sqli-login-bypass-ping-command-injection-root-rce) |
+| 2 | 2N Access Commander | 3.7.0.619 | **7.2** | From an authenticated administrator session, the backup-storage username breaks out of single quotes into a `bash -c` helper run as root | [backup storage username command injection](https://0day-rubbish.com/blog/backup-storage-username-command-injection-root-rce) |
+| 3 | Lantronix SLB | image.bin-5.5e | **7.2** | The CIFS/NFS `passwd1` value is interpolated into `smbpasswd`, executed as root by `xwsd` | [smbpasswd command injection root rce](https://0day-rubbish.com/blog/smbpasswd-command-injection-root-rce) |
+| 4 | TRENDnet TEW-827DRU | v1.06b01 | **7.2** | The `tools_admin` hostname field is interpolated into a root shell command | [hostname command injection root rce](https://0day-rubbish.com/blog/hostname-command-injection-root-rce) |
+| 5 | Edimax 3G-6218n | v1.0 | **7.2** | The TestTTCP handler passes the USB test value into `usbtest.sh`, executed by the root web daemon | [testttcp usbtest command injection root rce](https://0day-rubbish.com/blog/testttcp-usbtest-command-injection-root-rce) |
+| 6 | Maian Responder | 2.x | **7.2** | `addAttachments()` accepts an arbitrary file type, so an authenticated administrator lands executable PHP in the served tree | [authed upload rce](https://0day-rubbish.com/blog/authed-upload-rce) |
 
 *Every previous batch and its advisories are listed under [Releases](https://github.com/Exploit-Garbage/0day-Rubbish/releases).*
 
@@ -94,7 +93,7 @@ An AI-driven research process (multi-LLM ensemble: Claude, OpenAI, DeepSeek, GLM
 
 This is a **continuous disclosure series**. Thanks to continuous optimization, the AI-driven discovery pipeline now produces new 0-day findings at a stable daily rate, and we disclose verified batches on a **weekly cadence**.
 
-- **Latest batch**: Batch 19 — 7 advisories; cumulative 174 across 19 batches
+- **Latest batch**: Batch 20 — 6 advisories; cumulative 180 across 20 batches
 - **Next drop**: every Monday or Tuesday
 - **Future scope**: expanding beyond enterprise IT into **ICS / SCADA, energy, and aerospace** systems
 
