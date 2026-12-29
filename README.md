@@ -3,7 +3,7 @@
 > **0day vulnerabilities have become rubbish in the AI era.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Latest batch](https://img.shields.io/badge/Latest_batch-7_advisories-red)](https://0day-rubbish.com/blog)
+[![Latest batch](https://img.shields.io/badge/Latest_batch-6_advisories-red)](https://0day-rubbish.com/blog)
 [![Max CVSS](https://img.shields.io/badge/Max_CVSS-9.8-critical)](https://0day-rubbish.com/blog)
 [![PoC](https://img.shields.io/badge/Every_advisory-working_PoC-blue)](https://0day-rubbish.com/blog)
 [![Website](https://img.shields.io/badge/Website-0day--rubbish.com-brightgreen)](https://0day-rubbish.com)
@@ -72,19 +72,18 @@ Our automated vulnerability discovery leverages cutting-edge large language mode
 
 An AI-driven research process (multi-LLM ensemble: Claude, OpenAI, DeepSeek, GLM, Kimi) discovers 0-days in real-world enterprise software. Every advisory below ships a **full root-cause analysis** plus a **working, reproducible exploit script** — no detection-only writeups, no withheld details.
 
-### Latest Batch — Batch 21 (7 advisories)
+### Latest Batch — Batch 22 (6 advisories)
 
-*Seven findings across five vendors. Three are reachable with no session: a NETGEAR extender whose boxlogin handler feeds the DHCP option-12 hostname into a root shell, a D-Link range extender whose HNAP endpoint hands the WEP key to `iwconfig`, and an AstroPrint AstroBox whose plugin-install endpoint accepts anonymous requests. The other four sit behind an administrator session - two TRENDnet TEW-825DAP hostname paths and two Edimax AR-7284WnA `webupg` actions, one of them a hardcoded-key `twmode` web shell. Every advisory states its own verification boundary and ships a working PoC.*
+*Six findings across four vendors. Two are reachable with no session: Oracle Enterprise Manager Ops Center's OCDoctor upload handler on HTTPS 9443 turns a `filename` header into a JSP in the runtime webroot, and a BEWARD B102S camera hands its DDNS `dnsdomain` value to a root shell. The other four sit behind an API key or an administrator session - two Maian Support upload paths and two Advantech EKI-1224-CE configuration fields. Every advisory states its own verification boundary and ships a working PoC.*
 
 | # | Product | Affected Version | CVSS | Class | Advisory & PoC |
 |---|---------|------------------|------|-------|-----------------|
-| 1 | NETGEAR EX7300 | V1.0.2.164 | **9.8** | The boxlogin handler consumes the DHCP option-12 hostname without a session and interpolates it into a root shell command | [boxlogin dhcp clientname injection rce](https://0day-rubbish.com/blog/boxlogin-dhcp-clientname-injection-rce) |
-| 2 | D-Link DAP-1320 | A2, FW 1.21B01 | **9.8** | The HNAP endpoint is reachable without a session; the WEP key value reaches an `iwconfig` command line | [hnap unauth wepkey command injection rce](https://0day-rubbish.com/blog/hnap-unauth-wepkey-command-injection-rce) |
-| 3 | AstroPrint AstroBox | v0.21.3 | **9.8** | The plugin-install endpoint accepts requests without a session and installs an attacker-supplied plugin that then runs code | [unauth plugin install rce](https://0day-rubbish.com/blog/unauth-plugin-install-rce) |
-| 4 | TRENDnet TEW-825DAP | as recorded | **7.2** | The `ssi` handler interpolates the hostname field into a shell command | [hostname command injection rce](https://0day-rubbish.com/blog/hostname-command-injection-rce) |
-| 5 | TRENDnet TEW-825DAP | as recorded | **7.2** | The `/sbin/cdp` multicast hostname path builds a shell command without quoting | [cdp multicast hostname command injection rce](https://0day-rubbish.com/blog/cdp-multicast-hostname-command-injection-rce) |
-| 6 | Edimax AR-7284WnA | v1.12 | **7.2** | The `webupg` `newmac` action passes the new MAC value into a root `tbsSystem` command | [webupg mac command injection rce](https://0day-rubbish.com/blog/webupg-mac-command-injection-rce) |
-| 7 | Edimax AR-7284WnA | v1.12 | **7.2** | The `webupg` `shell` action accepts a hardcoded-key `twmode` request that opens a web shell as root | [webupg twmode webshell rce](https://0day-rubbish.com/blog/webupg-twmode-webshell-rce) |
+| 1 | Oracle Enterprise Manager Ops Center | 12.4.0.1201 | **9.8** | The OCDoctor ECUpload handler on HTTPS port 9443 is reachable without a session; the `filename` header traverses into the runtime webroot and writes a JSP that executes commands as root | [unauth rce ocdoctor ecupload jsp rce](https://0day-rubbish.com/blog/unauth-rce-ocdoctor-ecupload-jsp-rce) |
+| 2 | BEWARD B102S IP camera | FW v3.1.0.0.3.18 | **9.8** | The `/webs/netDDNSCfgEx` handler interpolates the `dnsdomain` value into a shell command without a session, executing as root | [unauth dnsdomain command injection root rce](https://0day-rubbish.com/blog/unauth-dnsdomain-command-injection-root-rce) |
+| 3 | Maian Support | 5.0 | **8.8** | The ticket-create API accepts an arbitrary upload type behind the integrator's apiKey and lands executable PHP in a served directory | [api unrestricted upload rce](https://0day-rubbish.com/blog/api-unrestricted-upload-rce) |
+| 4 | Maian Support | 5.0 | **7.2** | The admin FAQ attachment path `addAttachments()` has no extension allow-list, so an authenticated administrator lands executable PHP | [faq upload rce](https://0day-rubbish.com/blog/faq-upload-rce) |
+| 5 | Advantech EKI-1224-CE | D1.06 | **7.2** | The PPP ping-target value is interpolated into a root shell command on the device's web management plane | [ping command injection root rce](https://0day-rubbish.com/blog/ping-command-injection-root-rce) |
+| 6 | Advantech EKI-1224-CE | D1.06 | **7.2** | The DDNS `inadyn` configuration value is interpolated into a shell command and executed as root | [ddns inadyn command injection root rce](https://0day-rubbish.com/blog/ddns-inadyn-command-injection-root-rce) |
 
 *Every previous batch and its advisories are listed under [Releases](https://github.com/Exploit-Garbage/0day-Rubbish/releases).*
 
@@ -94,7 +93,7 @@ An AI-driven research process (multi-LLM ensemble: Claude, OpenAI, DeepSeek, GLM
 
 This is a **continuous disclosure series**. Thanks to continuous optimization, the AI-driven discovery pipeline now produces new 0-day findings at a stable daily rate, and we disclose verified batches on a **weekly cadence**.
 
-- **Latest batch**: Batch 21 — 7 advisories; cumulative 187 across 21 batches
+- **Latest batch**: Batch 22 — 6 advisories; cumulative 193 across 22 batches
 - **Next drop**: every Monday or Tuesday
 - **Future scope**: expanding beyond enterprise IT into **ICS / SCADA, energy, and aerospace** systems
 
